@@ -1,5 +1,8 @@
 import { DatabaseSync } from 'node:sqlite';
-import worker from './server.js';
+import workerModule from './server.js';
+
+// Vercel compiles server.js to CommonJS, which wraps the default export as { default: worker }.
+const worker = typeof workerModule?.fetch === 'function' ? workerModule : workerModule?.default;
 
 export const ASSET_FALLBACKS = new Map([
   ['experiences/meal-plans.webp', 'photos/seasonal-salads-1600.webp'],
